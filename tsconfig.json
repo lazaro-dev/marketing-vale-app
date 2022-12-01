@@ -1,0 +1,50 @@
+{
+    "compilerOptions": {
+        "moduleResolution": "node",
+        "target": "es2022",
+        "module": "CommonJS",
+        "sourceMap": true,
+        "outDir": "dist",
+        "strict": true,
+        "skipLibCheck": true,
+        "allowSyntheticDefaultImports": true,
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        // "rootDirs": ["src", "tests"],
+        "lib": [
+            "es2022"
+        ],
+        "baseUrl": "src",
+        "paths": {
+            "@tests/*": [
+                "../tests/*"
+            ],
+            "@routes/*": [
+                "./routes/*"
+            ],
+            "@controllers/*": [
+                "./presentation/controllers/*"
+            ],
+            "@middleware/*": [
+                "./presentation/middlewares/*"
+            ],
+            "@shared/*": [
+                "./shared/errors/*"
+            ],
+            "@/*": [
+                "*"
+            ]
+        }
+    },
+    "include": [
+        "./src/**/*.ts",
+        "./tests/**/*",
+        "prisma/seed.ts",
+        "config/*.d.ts",
+    ],
+    "exclude": [
+        "node_modules",
+    ]
+}

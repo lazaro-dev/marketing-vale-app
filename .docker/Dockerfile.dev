@@ -1,0 +1,25 @@
+FROM node:18-alpine3.16
+
+# RUN mkdir -p /usr/src/app && chown node:node /usr/src/app
+WORKDIR /usr/src/app
+# USER node
+# RUN mkdir tmp
+
+# RUN chmod 755 /usr/src/app
+
+# COPY --chown=node:node package*.json .
+COPY package*.json .
+RUN npm install
+
+RUN npx prisma generate
+
+# COPY --chown=node:node . .
+COPY . .
+
+EXPOSE 3000
+
+COPY ./.docker/start-config.sh start-config.sh
+RUN chmod +x start-config.sh
+RUN ./start-config.sh
+
+# CMD ["npm", "run", "dev"]

@@ -1,0 +1,44 @@
+{
+  "name": "marketing-chat",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "vitest",
+    "coverage": "vitest run --coverage",
+    "build": "rimraf dist && tsc -p tsconfig-build.json",
+    "dev": "nodemon --legacy-watch --watch 'src/**/*.ts' --exec npx ts-node -r tsconfig-paths/register src/main/main.ts",
+    "dev-windows": "nodemon -r tsconfig-paths/register src/main/main.ts",
+    "prod": "node -r ts-node/register/transpile-only -r tsconfig-paths/register dist/main/main.js"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@prisma/client": "^4.6.1",
+    "@types/bcrypt": "^5.0.0",
+    "@types/express": "^4.17.14",
+    "@types/jsonwebtoken": "^8.5.9",
+    "@types/node": "^18.11.9",
+    "dotenv": "^16.0.3",
+    "eslint": "^8.28.0",
+    "nodemon": "^2.0.20",
+    "prisma": "^4.6.1",
+    "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.1.0",
+    "typescript": "^4.9.3",
+    "vitest": "^0.25.3"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^8.5.1",
+    "socket.io": "^4.5.4"
+  },
+  "_moduleAliases": {
+    "@": "dist"
+  }
+}

@@ -1,0 +1,9 @@
+# .docker
+.git
+# node_modules/
+# **/node_modules/
+# **/node_modules
+dev-server.sh
+**/dist/
+
+**/dev-server.sh
