@@ -31,6 +31,11 @@
     npx prisma db seed
 ```
 
+    3. Resetar as migrations e Seeders
+```bash
+    npx prisma migrate reset --force
+```
+
 **Obs**: Para mais opções de comandos acessar https://www.prisma.io/docs
 
 > ## Informações Gerais
