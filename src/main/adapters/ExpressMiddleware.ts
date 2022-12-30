@@ -6,18 +6,25 @@ export const adaptMiddleware = (middleware: Middleware) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     const request = {
       accessToken: req.headers?.['x-access-token'],
-      ...(req.headers || {})
+      ...(req.headers || {}),
+      body: req.body,
     }
 
     const httpResponse = await middleware.handle(request);
 
     if (httpResponse.statusCode === 200) {
-      Object.assign(req, httpResponse)
+      Object.assign(req, httpResponse.body)
       next()
     } else {
-      res.status(httpResponse.statusCode).json({
-        error: httpResponse.body.message
-      })
+      if (httpResponse.statusCode === 422) {
+        res.status(httpResponse.statusCode).json({
+          error: httpResponse.body.messageObj
+        })
+      } else {
+        res.status(httpResponse.statusCode).json({
+          error: httpResponse.body.message
+        })
+      }
     }
   }
 }

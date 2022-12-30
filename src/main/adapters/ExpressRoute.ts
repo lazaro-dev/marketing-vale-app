@@ -9,7 +9,10 @@ export const adaptRoute = (controller: any, method: string) => {
       },
       params: {
         ...(req.params || {})
-      }
+      },
+      query: {
+        ...(req.query || {})
+      },
     }
 
     if(typeof controller?.[method] !== 'function'){
@@ -19,9 +22,7 @@ export const adaptRoute = (controller: any, method: string) => {
     const httpResponse: HttpResponse = await controller[method](httpRequest);
 
     if (httpResponse.statusCode >= 200 && httpResponse.statusCode <= 299) {
-      res.status(httpResponse.statusCode).json({
-        data: httpResponse.body
-      })
+      res.status(httpResponse.statusCode).json(httpResponse.body)
     } else {
       res.status(httpResponse.statusCode).json({
         error: httpResponse.body.message
