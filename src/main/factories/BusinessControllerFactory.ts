@@ -1,5 +1,5 @@
 import { PrismaClientService } from "@/external/database/prismaClient";
-import { BusinessService } from "@/services/admin/business/BusinessService";
+import { BusinessService } from "@/services/admin/BusinessService";
 import { BusinessController } from "@controllers/admin/BusinessController";
 
 export const businessControllerFactory = (): BusinessController => {

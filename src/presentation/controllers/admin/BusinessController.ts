@@ -1,6 +1,6 @@
 import { HttpRequest, HttpResponse } from "@/presentation/protocols"
 import { ok, serverError, badRequest, notFound, noContent } from "@/presentation/helpers";
-import { BusinessService } from "@/services/admin/business/BusinessService";
+import { BusinessService } from "@/services/admin/BusinessService";
 import { NotFoundError } from "@/errors";
 
 export class BusinessController {
