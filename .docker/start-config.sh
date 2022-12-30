@@ -4,6 +4,6 @@ npm uninstall bcrypt
 
 npm install bcrypt
 
-npx prisma2 generate
+npx prisma generate
 
 # npm run dev
