@@ -1,5 +1,7 @@
 {
     "compilerOptions": {
+        "strictNullChecks": true,
+        "resolveJsonModule": true,
         "moduleResolution": "node",
         "target": "es2022",
         "module": "CommonJS",
@@ -31,11 +33,14 @@
                 "./presentation/middlewares/*"
             ],
             "@shared/*": [
-                "./shared/errors/*"
+                "./shared/*"
+            ],
+            "@external/*": [
+                "./external/*"
             ],
             "@/*": [
                 "*"
-            ]
+            ],
         }
     },
     "include": [
