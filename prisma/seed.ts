@@ -1,9 +1,11 @@
 import { PrismaClient } from '@prisma/client'
-import { UserSeeder } from './seeders/UserSeeder';
+import { BusinessSeeder, PaymentGatewaySeeder, UserSeeder } from './seeders';
 const prisma = new PrismaClient();
 
 async function main() {
-  await UserSeeder(prisma);
+  await PaymentGatewaySeeder(prisma);
+  const users = await UserSeeder(prisma);
+  await BusinessSeeder(prisma);
 }
 
 main()

@@ -1,9 +1,7 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "darwin", "debian-openssl-1.1.x"]
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextIndex"]
+  binaryTargets   = ["native", "darwin", "debian-openssl-1.1.x"]
 }
 
 datasource db {
@@ -12,16 +10,254 @@ datasource db {
 }
 
 model User {
-  id                String   @id @default(uuid())
-  name              String
-  username          String   @unique
-  email             String   @unique
-  path_img          String?
-  email_verified_at String?
-  password          String
-  is_active         Boolean
-  created_at        DateTime @default(now())
-  update_at         DateTime @default(now())
+  id                   String             @id @default(uuid())
+  firstName            String             @map("first_name")
+  lastName             String             @map("last_name")
+  username             String             @unique
+  email                String             @unique
+  emailVerifiedAt      DateTime?          @map("email_verified_at")
+  password             String
+  isActive             Boolean            @map("is_active")
+  documentId           String             @map("document_id")
+  paymentGatewayDataId String             @map("payment_gateway_data_id")
+  createdAt            DateTime           @default(now()) @map("created_at")
+  updateAt             DateTime           @default(now()) @map("update_at")
+  business             Business[]
+  ChatMessage          ChatMessage[]
+  chatUserOne          Chat[]             @relation("user_one")
+  chatUserTwo          Chat[]             @relation("user_two")
+  orders               Order[]
+  telephoneUser        TelephoneUser[]
+  document             Document           @relation(fields: [documentId], references: [id])
+  paymentGatewayData   PaymentGatewayData @relation(fields: [paymentGatewayDataId], references: [id])
 
+  @@index([documentId], map: "users_document_id_fkey")
+  @@index([paymentGatewayDataId], map: "users_payment_gateway_data_id_fkey")
   @@map("users")
+}
+
+model TelephoneUser {
+  telephoneId String    @map("telephone_id")
+  userId      String    @map("user_id")
+  telephones  Telephone @relation(fields: [telephoneId], references: [id])
+  users       User      @relation(fields: [userId], references: [id])
+
+  @@id([telephoneId, userId])
+  @@index([userId], map: "telephone_user_user_id_fkey")
+  @@map("telephone_user")
+}
+
+model Telephone {
+  id                String              @id @default(uuid())
+  number            String
+  isMain            Boolean             @map("is_main")
+  businessTelephone BusinessTelephone[]
+  telephoneUser     TelephoneUser[]
+
+  @@map("telephones")
+}
+
+model BusinessTelephone {
+  businessId  String    @map("business_id")
+  telephoneId String    @map("telephone_id")
+  businesss   Business  @relation(fields: [businessId], references: [id])
+  telephones  Telephone @relation(fields: [telephoneId], references: [id])
+
+  @@id([businessId, telephoneId])
+  @@index([telephoneId], map: "business_telephone_telephone_id_fkey")
+  @@map("business_telephone")
+}
+
+model Business {
+  id                String              @id @default(uuid())
+  name              String
+  logo              String?
+  email             String              @unique
+  isActive          Boolean             @map("is_active")
+  documentId        String              @map("document_id")
+  userId            String              @map("user_id")
+  openedAt          DateTime?           @map("opened_at")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updateAt          DateTime            @default(now()) @map("update_at")
+
+  document          Document            @relation(fields: [documentId], references: [id])
+  user              User                @relation(fields: [userId], references: [id])
+  businessTelephone BusinessTelephone[]
+
+  @@index([name])
+  @@index([documentId], map: "business_document_id_fkey")
+  @@index([userId], map: "business_user_id_fkey")
+  @@map("business")
+}
+
+model Document {
+  id       String     @id @default(uuid())
+  name     String
+  value    String
+  business Business[]
+  users    User[]
+
+  @@map("documents")
+}
+
+model PaymentGateway {
+  id                 String               @id @default(uuid())
+  name               String
+  siteUrl            String               @map("site_url")
+  version            String               @db.VarChar(10)
+  createdAt          DateTime             @default(now()) @map("created_at")
+  updateAt           DateTime             @default(now()) @map("update_at")
+  paymentGatewayData PaymentGatewayData[]
+
+  @@map("payment_gateways")
+}
+
+model PaymentGatewayData {
+  id               String         @id @default(uuid())
+  authData         Json           @map("auth_data")
+  paymentGatewayId String         @map("payment_gateway_id")
+  paymentGateway   PaymentGateway @relation(fields: [paymentGatewayId], references: [id])
+  payments         Payment[]
+  projects         Project[]
+  users            User[]
+
+  @@map("payment_gateway_datas")
+}
+
+model Payment {
+  id                   String             @id @default(uuid())
+  value                Decimal            @db.Decimal(10, 2)
+  paymentGatewayDataId String             @map("payment_gateway_data_id")
+  projectId            String             @map("project_id")
+  createdAt            DateTime           @default(now()) @map("created_at")
+  updateAt             DateTime           @default(now()) @map("update_at")
+  paymentGatewayData   PaymentGatewayData @relation(fields: [paymentGatewayDataId], references: [id])
+  project              Project            @relation(fields: [projectId], references: [id])
+
+  @@map("payments")
+}
+
+model Project {
+  id                   String             @id @default(uuid())
+  name                 String
+  status               String
+  desc                 String
+  paymentGatewayDataId String             @map("payment_gateway_data_id")
+  createdAt            DateTime           @default(now()) @map("created_at")
+  updateAt             DateTime           @default(now()) @map("update_at")
+  budgets              Budget[]
+  categoryProject      CategoryProject[]
+  payments             Payment[]
+  paymentGatewayData   PaymentGatewayData @relation(fields: [paymentGatewayDataId], references: [id])
+
+  @@index([name])
+  @@index([desc])
+  @@index([status])
+  @@map("projects")
+}
+
+model Budget {
+  id        String   @id @default(uuid())
+  name      String
+  desc      String
+  value     Decimal  @db.Decimal(10, 2)
+  projectId String   @map("project_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updateAt  DateTime @default(now()) @map("update_at")
+  project   Project  @relation(fields: [projectId], references: [id])
+
+  @@map("budgets")
+}
+
+model CategoryProject {
+  categoryId String   @map("category_id")
+  projectId  String   @map("project_id")
+  categories Category @relation(fields: [categoryId], references: [id])
+  projects   Project  @relation(fields: [projectId], references: [id])
+
+  @@id([categoryId, projectId])
+  @@map("category_project")
+}
+
+model Category {
+  id              String            @id @default(uuid())
+  name            String
+  desc            String
+  categoryOrder   CategoryOrder[]
+  categoryProject CategoryProject[]
+
+  @@map("categories")
+}
+
+model CategoryOrder {
+  categoryId String   @map("category_id")
+  orderId    String   @map("order_id")
+  categories Category @relation(fields: [categoryId], references: [id])
+  orders     Order    @relation(fields: [orderId], references: [id])
+
+  @@id([categoryId, orderId])
+  @@map("category_order")
+}
+
+model Order {
+  id            String          @id @default(uuid())
+  desc          String
+  status        Boolean
+  userId        String          @map("user_id")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updateAt      DateTime        @default(now()) @map("update_at")
+  categoryOrder CategoryOrder[]
+  user          User            @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model Chat {
+  id          String        @id @default(uuid())
+  userOneId   String        @map("user_one_id")
+  userTwoId   String        @map("user_two_id")
+  created_at  DateTime      @default(now()) @map("created_at")
+  ChatMessage ChatMessage[]
+  userOne     User          @relation("user_one", fields: [userOneId], references: [id])
+  userTwo     User          @relation("user_two", fields: [userTwoId], references: [id])
+
+  @@map("chats")
+}
+
+model ChatMessage {
+  id                String          @id @default(uuid())
+  msg               String          @db.Text
+  userId            String          @map("user_id")
+  chatId            String          @map("chat_id")
+  chatMessageFileId String          @map("chat_message_file_id")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  chat              Chat            @relation(fields: [chatId], references: [id])
+  chatMessageFile   ChatMessageFile @relation(fields: [chatMessageFileId], references: [id])
+  user              User            @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+  @@fulltext([msg])
+  @@map("chat_messages")
+}
+
+model ChatMessageFile {
+  id          String        @id @default(uuid())
+  type        String
+  path        String
+  extension   String
+  ChatMessage ChatMessage[]
+
+  @@map("chat_message_files")
+}
+
+model PasswordReset {
+  id        String   @id @default(uuid())
+  email     String
+  token     String
+  expires   DateTime
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email])
+  @@map("password_resets")
 }
