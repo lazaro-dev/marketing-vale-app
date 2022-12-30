@@ -12,7 +12,7 @@ class MailServiceStub implements EmailService {
     }
 }
 
-test('should sum correctly', async () => {
+test('Should solicit reset password correctly', async () => {
     const userValid: User = {
         id: 'aaaaa',
         email: 'teste@admin.com',
