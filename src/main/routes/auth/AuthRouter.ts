@@ -1,5 +1,6 @@
 import {
-    LoginValidator, RegisterValidator, ResetPasswordValidator, SolicitResetPasswordValidator
+    LoginValidator, RegisterValidator, ResetPasswordValidator,
+    SolicitResetPasswordValidator, UpdateProfileValidator
 } from "@/presentation/validators";
 import { adaptMiddleware } from "@/main/adapters/ExpressMiddleware";
 import { adaptRoute } from "@/main/adapters/ExpressRoute";
@@ -36,6 +37,15 @@ AuthRouter.post(
     '/reset-password',
     adaptMiddleware(new ZodValidatorMiddleware(ResetPasswordValidator)),
     adaptRoute(authController, 'resetPassword')
+)
+
+AuthRouter.post(
+    '/update-profile',
+    [
+        adaptMiddleware(new AuthMiddleware()),
+        adaptMiddleware(new ZodValidatorMiddleware(UpdateProfileValidator)),
+    ],
+    adaptRoute(authController, 'updateProfile')
 )
 
 export default AuthRouter;

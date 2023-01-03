@@ -75,4 +75,22 @@ export class AuthController {
             return serverError(error)
         }
     }
+
+    async updateProfile(httpRequest: HttpRequest): Promise<HttpResponse> {
+        try {
+            const dataOrError = await this.authService.updateProfile(httpRequest.body);
+
+            if (dataOrError.isLeft()) {
+                if (dataOrError.value instanceof NotFoundError) {
+                    return notFound(dataOrError.value)
+                } else {
+                    return badRequest(dataOrError.value)
+                }
+            }
+
+            return ok(dataOrError.value);
+        } catch (error: any) {
+            return serverError(error)
+        }
+    }
 }

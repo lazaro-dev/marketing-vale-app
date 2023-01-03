@@ -38,9 +38,9 @@ export class AuthService {
         return right({ token, expiresInSeconds });
     }
 
-    async me({ userId }: RequestMe): Promise<User | null> {
+    async me({ authUserId }: RequestMe): Promise<User | null> {
         const user: User | null = await this.prisma.user.findFirst({
-            where: { id: userId }
+            where: { id: authUserId }
         })
 
         return user;
@@ -147,12 +147,20 @@ export class AuthService {
     async register(request: RequestRegister): Promise<ResponseRegister> {
         const { email, password, firstName, lastName, username, paymentGatewayData, document, telephones } = request;
 
-        const user: User | null = await this.prisma.user.findFirst({
+        const userEmailValid: User | null = await this.prisma.user.findFirst({
             where: { email }
         })
 
-        if (user) {
+        if (userEmailValid) {
             return left(new BadRequestError('Email já cadastrado'));
+        }
+
+        const userUsernameValid: User | null = await this.prisma.user.findFirst({
+            where: { username }
+        })
+
+        if (userUsernameValid) {
+            return left(new BadRequestError('Usuário já cadastrado'));
         }
 
         const paymentGateway: PaymentGateway | null = await this.prisma.paymentGateway.findFirst({
@@ -203,12 +211,111 @@ export class AuthService {
 
         return right(transactionUser);
     }
+    //ResponseUpdateProfile
+    async updateProfile(request: RequestUpdateProfile): Promise<any> {
+        const emailValid: number = await this.prisma.user.count({
+            where: {
+                email: request.email,
+                id: {
+                    notIn: request.authUserId
+                }
+            }
+        })
+
+        if (emailValid > 0) {
+            return left(new BadRequestError('Email já cadastrado para outro usuário'));
+        }
+
+        const usernameValid: number = await this.prisma.user.count({
+            where: {
+                username: request.username,
+                id: {
+                    notIn: request.authUserId
+                }
+            }
+        })
+
+        if (usernameValid > 0) {
+            return left(new BadRequestError('Usuário já cadastrado'));
+        }
+
+        const user = await this.prisma.user.findUnique({
+            where: { id: request.authUserId },
+            include: {
+                telephoneUser: {
+                    include: {
+                        telephones: true
+                    }
+                },
+            }
+        })
+
+        if (!user) {
+            return left(new NotFoundError('Usuário não encontrado'));
+        }
+
+        const transactionUser = await this.prisma.$transaction(async (tx) => {
+
+            await tx.user.update({
+                where: {
+                    id: request.authUserId
+                },
+                data: {
+                    telephoneUser: {
+                        deleteMany: {}
+                    }
+                }
+            });
+
+            await tx.telephone.deleteMany({
+                where: {
+                    id: {
+                        in: user.telephoneUser?.map(tel => tel.telephoneId)
+                    }
+                }
+            });
+
+            return await tx.user.update({
+                where: {
+                    id: request.authUserId
+                },
+                data: {
+                    email: request.email,
+                    firstName: request.firstName,
+                    lastName: request.lastName,
+                    username: request.username,
+                    document: {
+                        update: {
+                            name: request.document.name,
+                            value: request.document.value
+                        }
+                    },
+                    telephoneUser: {
+                        create: request.telephones.map(tel => (
+                            {
+                                telephones: {
+                                    create: {
+                                        number: tel.number,
+                                        isMain: tel.isMain,
+                                    }
+                                }
+                            }
+                        ))
+                    }
+                }
+            })
+        })
+
+        return right(transactionUser);
+
+    }
 }
 
 type ResponseLogin = Either<BadRequestError, Token>
 type ResponseSolicitResetPassword = Either<NotFoundError, String>
 type ResponseResetPassword = Either<NotFoundError | TokenNotMatchError | TokenExpiredError, any>
 type ResponseRegister = Either<BadRequestError | NotFoundError, User>
+type ResponseUpdateProfile = Either<BadRequestError | NotFoundError, User>
 
 type RequestLogin = {
     email: string
@@ -221,7 +328,7 @@ type Token = {
 }
 
 type RequestMe = {
-    userId: string;
+    authUserId: string;
 };
 
 type RequestSolicitResetPassword = {
@@ -240,6 +347,27 @@ type RequestRegister = {
     firstName: string;
     lastName: string;
     username: string;
+    paymentGatewayData: {
+        authData?: JSON;
+        paymentGatewayId: string;
+    },
+    document: {
+        name: string;
+        value: string;
+    },
+    telephones: Array<{
+        number: string;
+        isMain: boolean;
+    }>,
+};
+
+type RequestUpdateProfile = {
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    username: string;
+    authUserId: string;
     paymentGatewayData: {
         authData?: JSON;
         paymentGatewayId: string;

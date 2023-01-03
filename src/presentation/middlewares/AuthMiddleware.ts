@@ -11,7 +11,7 @@ export class AuthMiddleware implements Middleware {
             if (accessToken) {
                 const { sub: userId } = verify(accessToken, process.env.PRIVATE_KEY ?? '');
 
-                return ok({ userId: userId })
+                return ok({ authUserId: userId })
             }
 
             return unauthorized(new UnauthorizedError('Não autorizado'));
