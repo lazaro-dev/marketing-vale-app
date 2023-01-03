@@ -5,7 +5,7 @@ WORKDIR /usr/src/app
 # USER node
 # RUN mkdir tmp
 
-# RUN chmod 755 /usr/src/app
+RUN chmod 755 /usr/src/app
 
 # COPY --chown=node:node package*.json .
 COPY package*.json .
@@ -18,8 +18,11 @@ COPY . .
 
 EXPOSE 3000
 
-COPY ./.docker/start-config.sh start-config.sh
-RUN chmod +x start-config.sh
-RUN ./start-config.sh
+# COPY ./.docker/start-config.sh start-config.sh
+# RUN chmod +x start-config.sh
+# RUN ./start-config.sh
+
+RUN ["chmod", "+x", "/usr/src/app/.docker/start-config.sh"]
+RUN ["/bin/sh", "-c", "source /usr/src/app/.docker/start-config.sh"]
 
 # CMD ["npm", "run", "dev"]

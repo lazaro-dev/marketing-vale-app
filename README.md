@@ -24,7 +24,7 @@
 > ## Banco de Dados
     1. Rodar migrations localmente
 ```bash
-    npx prisma migrate dev --name 'initial'
+    npx prisma migrate dev --name 'design_app'
 ```
     2. Rodar Seeders
 ```bash
