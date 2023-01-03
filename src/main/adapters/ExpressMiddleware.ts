@@ -1,4 +1,4 @@
-import { Middleware } from '@/presentation/protocols'
+import { HttpResponse, Middleware } from '@/presentation/protocols'
 
 import { Request, Response, NextFunction } from 'express'
 
@@ -10,10 +10,10 @@ export const adaptMiddleware = (middleware: Middleware) => {
       body: req.body,
     }
 
-    const httpResponse = await middleware.handle(request);
+    const httpResponse: HttpResponse = await middleware.handle(request);
 
     if (httpResponse.statusCode === 200) {
-      Object.assign(req, httpResponse.body)
+      Object.assign(req.body, httpResponse.body)
       next()
     } else {
       if (httpResponse.statusCode === 422) {
