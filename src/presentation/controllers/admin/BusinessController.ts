@@ -53,11 +53,15 @@ export class BusinessController {
             return serverError(error)
         }
     }
+
     async show(httpRequest: HttpRequest): Promise<HttpResponse> {
         try {
-            const data = await this.businessService.show(httpRequest.params)
+            const dataOrError = await this.businessService.show(httpRequest.params)
 
-            return data ? ok(data) : noContent();
+            if (dataOrError.isLeft()) 
+                return notFound(dataOrError.value)
+    
+            return ok(dataOrError);
         } catch (error: any) {
             return serverError(error)
         }

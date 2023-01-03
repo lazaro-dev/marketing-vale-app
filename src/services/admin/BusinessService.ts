@@ -22,6 +22,28 @@ export class BusinessService {
         return PaginationFactory.build(business);
     }
 
+    async show({ businessId }: ParamBusinessID): Promise<ResponseShow> {
+        const business = await this.prisma.business.findFirst({
+            where: { id: businessId },
+            include: {
+                document: true,
+                user: true,
+                businessTelephone: {
+                    include: {
+                        telephones: true
+                    }
+
+                },
+            }
+        })
+
+        if (!business) {
+            return left(new NotFoundError('Negócio não encontrado'));
+        }
+
+        return right(business)
+    }
+
     async store(request: RequestStoreBusiness): Promise<ResponseStore> {
         const userValid: number = await this.prisma.user.count({
             where: { id: request.userId }
@@ -84,9 +106,6 @@ export class BusinessService {
                 },
             }
         })
-
-        // console.log('bussss', business?.businessTelephone)
-        // console.log('telll', business?.businessTelephone?.[0].telephones)
 
         if (!business) {
             return left(new NotFoundError('Negócio não encontrado'));
@@ -159,21 +178,6 @@ export class BusinessService {
         return right(transactionBusiness);
     }
 
-    async show({ businessId }: ParamBusinessID): Promise<Business | null> {
-        return await this.prisma.business.findFirst({
-            where: { id: businessId },
-            include: {
-                document: true,
-                user: true,
-                businessTelephone: {
-                    include: {
-                        telephones: true
-                    }
-
-                },
-            }
-        })
-    }
 
     async handleStatus({ businessId }: ParamBusinessID): Promise<ResponseHandleStatus> {
         const business: Business | null = await this.prisma.business.findFirst({
@@ -197,6 +201,7 @@ export class BusinessService {
     }
 }
 
+type ResponseShow = Either<NotFoundError, Business>
 type ResponseStore = Either<NotFoundError | BadRequestError, Business>
 type ResponseUpdate = Either<NotFoundError | BadRequestError, Business>
 type ResponseHandleStatus = Either<NotFoundError, Business>
@@ -238,11 +243,3 @@ type RequestUpdateBusiness = {
 type ParamBusinessID = {
     businessId: string;
 }
-
-// name              String
-// logo              String?
-// email             String              @unique
-// isActive          Boolean             @map("is_active")
-// documentId        String              @map("document_id")
-// userId            String              @map("user_id")
-// openedAt          DateTime?           @map("opened_at")
