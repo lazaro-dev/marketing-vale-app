@@ -69,16 +69,16 @@ model BusinessTelephone {
 }
 
 model Business {
-  id                String              @id @default(uuid())
-  name              String
-  logo              String?
-  email             String              @unique
-  isActive          Boolean             @map("is_active")
-  documentId        String              @map("document_id")
-  userId            String              @map("user_id")
-  openedAt          DateTime?           @map("opened_at")
-  createdAt         DateTime            @default(now()) @map("created_at")
-  updateAt          DateTime            @default(now()) @map("update_at")
+  id         String    @id @default(uuid())
+  name       String
+  logo       String?
+  email      String    @unique
+  isActive   Boolean   @map("is_active")
+  documentId String    @map("document_id")
+  userId     String    @map("user_id")
+  openedAt   DateTime? @map("opened_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updateAt   DateTime  @default(now()) @map("update_at")
 
   document          Document            @relation(fields: [documentId], references: [id])
   user              User                @relation(fields: [userId], references: [id])
@@ -118,7 +118,6 @@ model PaymentGatewayData {
   paymentGatewayId String         @map("payment_gateway_id")
   paymentGateway   PaymentGateway @relation(fields: [paymentGatewayId], references: [id])
   payments         Payment[]
-  projects         Project[]
   users            User[]
 
   @@map("payment_gateway_datas")
@@ -138,21 +137,21 @@ model Payment {
 }
 
 model Project {
-  id                   String             @id @default(uuid())
-  name                 String
-  status               String
-  desc                 String
-  paymentGatewayDataId String             @map("payment_gateway_data_id")
-  createdAt            DateTime           @default(now()) @map("created_at")
-  updateAt             DateTime           @default(now()) @map("update_at")
-  budgets              Budget[]
-  categoryProject      CategoryProject[]
-  payments             Payment[]
-  paymentGatewayData   PaymentGatewayData @relation(fields: [paymentGatewayDataId], references: [id])
+  id              String            @id @default(uuid())
+  name            String
+  status          String
+  desc            String            @db.Text
+  project_number  Int               @default(autoincrement())
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updateAt        DateTime          @default(now()) @map("update_at")
+  budgets         Budget[]
+  categoryProject CategoryProject[]
+  payments        Payment[]
 
   @@index([name])
-  @@index([desc])
   @@index([status])
+  @@index([project_number])
+  @@fulltext([desc])
   @@map("projects")
 }
 
