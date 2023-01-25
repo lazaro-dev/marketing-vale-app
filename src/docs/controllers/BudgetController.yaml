@@ -1,0 +1,103 @@
+/api/v1/admin/budgets:
+  get:
+    security:
+      - bearerAuth: []
+    summary: Gets a list of budgets.
+    tags:
+      - Admin.Budgets
+    produces:
+      - application/json
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/Budget"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+  post:
+    security:
+      - bearerAuth: []
+    summary: Create a budget.
+    tags:
+      - Admin.Budgets
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing budget information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/StoreBudgetValidator'
+    responses:
+      '201':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Budget"
+      '400':
+        $ref: "#/components/responses/BadRequest"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '422':
+        $ref: '#/components/responses/UnprocessableEntity'
+
+/api/v1/admin/budgets/:id:
+  get:
+    security:
+      - bearerAuth: []
+    summary: Get a budget by ID.
+    tags:
+      - Admin.Budgets
+    produces:
+      - application/json
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BudgetWithProject"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+  put:
+    security:
+      - bearerAuth: []
+    summary: Update a budget.
+    tags:
+      - Admin.Budgets
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing budget information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateBudgetValidator'
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Budget"
+      '400':
+        $ref: "#/components/responses/BadRequest"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+      '422':
+        $ref: '#/components/responses/UnprocessableEntity'

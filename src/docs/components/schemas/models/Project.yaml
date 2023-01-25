@@ -33,3 +33,98 @@ components:
           format: date-time
           description: The Project update at.
           example: "2023-01-01T01:01:01Z"
+
+    ProjectWithBudget:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Project ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        name:
+          type: string
+          description: The Project name.
+          example: "Projeto 2"
+        status:
+          type: string
+          description: The Project status.
+          example: [OPEN, CLOSED]
+        desc:
+          type: string
+          description: The Project description.
+          example: "Projeto desenvolvido..."
+        project_number:
+          type: string
+          description: The Project email.
+          example: "fulano@gmail.com"
+        createdAt:
+          type: string
+          format: date-time
+          description: The Project created at.
+          example: "2023-01-01T01:01:01Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: The Project update at.
+          example: "2023-01-01T01:01:01Z"
+        budgets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Budget'
+
+    ProjectWithAll:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Project ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        name:
+          type: string
+          description: The Project name.
+          example: "Projeto 2"
+        status:
+          type: string
+          description: The Project status.
+          example: [OPEN, CLOSED]
+        desc:
+          type: string
+          description: The Project description.
+          example: "Projeto desenvolvido..."
+        project_number:
+          type: string
+          description: The Project email.
+          example: "fulano@gmail.com"
+        createdAt:
+          type: string
+          format: date-time
+          description: The Project created at.
+          example: "2023-01-01T01:01:01Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: The Project update at.
+          example: "2023-01-01T01:01:01Z"
+        budgets:
+          type: array
+          items:
+            $ref: '#/components/schemas/Budget'
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+        categoryProject:
+          type: array
+          items:
+            type: object
+            properties:
+              categoryId:
+                type: integer
+                description: The Category foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              projectId:
+                type: string
+                description: The Project foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              categories:
+                $ref: '#/components/schemas/Category'

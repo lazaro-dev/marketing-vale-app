@@ -36,15 +36,52 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+    UnprocessableEntity:
+      description: Access denied
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorCustom'
 
   schemas:
-      Error:
-        type: object
-        properties:
-          code:
-            type: string
-          message:
-            type: string
-        required:
-          - code
-          - message
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+    ErrorCustom:
+      type: object
+      properties:
+        error:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                description: The code of error.
+                example: "invalid_type"
+              expected:
+                type: string
+                description: The expected value.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              received:
+                type: string
+                description: The value received.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              path:
+                type: array
+                items:
+                  type: string
+                description: The field(s) error.
+                example: ["name"]
+              message:
+                type: string
+                description: The message error.
+                example: "Obrigatório"
+

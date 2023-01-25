@@ -1,0 +1,40 @@
+components:
+  schemas:
+    StoreBudgetValidator:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The Budget name.
+          example: "Orçamento ..."
+        desc:
+          type: string
+          description: The Budget description.
+          example: "Descrição ..."
+        value:
+          type: string
+          description: The Budget value.
+          example: "49.99"
+      required:
+        - name
+        - desc
+        - value
+    UpdateBudgetValidator:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The Budget name.
+          example: "Orçamento ..."
+        desc:
+          type: string
+          description: The Budget description.
+          example: "Descrição ..."
+        value:
+          type: string
+          description: The Budget value.
+          example: "49.99"
+      required:
+        - name
+        - desc
+        - value

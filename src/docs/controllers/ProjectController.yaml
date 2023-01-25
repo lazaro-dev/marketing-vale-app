@@ -1,0 +1,103 @@
+/api/v1/admin/projects:
+  get:
+    security:
+      - bearerAuth: []
+    summary: Gets a list of Project.
+    tags:
+      - Admin.Project
+    produces:
+      - application/json
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/ProjectWithBudget"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+  post:
+    security:
+      - bearerAuth: []
+    summary: Create a Project.
+    tags:
+      - Admin.Project
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing Project information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/StoreProjectValidator'
+    responses:
+      '201':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Project"
+      '400':
+        $ref: "#/components/responses/BadRequest"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '422':
+        $ref: '#/components/responses/UnprocessableEntity'
+
+/api/v1/admin/projects/:id:
+  get:
+    security:
+      - bearerAuth: []
+    summary: Get a Project by ID.
+    tags:
+      - Admin.Project
+    produces:
+      - application/json
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectWithAll"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+  put:
+    security:
+      - bearerAuth: []
+    summary: Update a Project.
+    tags:
+      - Admin.Project
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing Project information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateProjectValidator'
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Project"
+      '400':
+        $ref: "#/components/responses/BadRequest"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+      '422':
+        $ref: '#/components/responses/UnprocessableEntity'

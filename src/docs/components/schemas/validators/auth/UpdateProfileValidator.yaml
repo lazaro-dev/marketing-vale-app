@@ -1,6 +1,6 @@
 components:
   schemas:
-    RegisterValidator:
+    UpdateProfileValidator:
       type: object
       properties:
         username:
@@ -11,10 +11,6 @@ components:
           type: string
           description: The User email.
           example: "fulano@gmail.com"
-        password:
-          type: string
-          description: The User password.
-          example: "1a8c*&8"
         firstName:
           type: string
           description: The User firstName.
@@ -50,14 +46,13 @@ components:
                 required: true
               isMain:
                 type: boolean
-                description: The Telephone is Main.
-                required: true
+                description: The Telephone priority.
+                example: true
+                required: false
       required:
         - username
         - email
-        - password
         - firstName
         - lastName
-        - username
         - document
         - telephones

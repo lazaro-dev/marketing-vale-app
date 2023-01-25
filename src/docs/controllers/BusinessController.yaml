@@ -1,0 +1,105 @@
+/api/v1/admin/business:
+  get:
+    security:
+      - bearerAuth: []
+    summary: Gets a list of business.
+    tags:
+      - Admin.Business
+    produces:
+      - application/json
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/BusinessWithTelephones"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+  post:
+    security:
+      - bearerAuth: []
+    summary: Create a business.
+    tags:
+      - Admin.Business
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing business information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/StoreBusinessValidator'
+    responses:
+      '201':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Business"
+      '400':
+        $ref: "#/components/responses/BadRequest"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+      '422':
+        $ref: '#/components/responses/UnprocessableEntity'
+
+/api/v1/admin/business/:id:
+  get:
+    security:
+      - bearerAuth: []
+    summary: Get a business by ID.
+    tags:
+      - Admin.Business
+    produces:
+      - application/json
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessWithAll"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+  put:
+    security:
+      - bearerAuth: []
+    summary: Update a business.
+    tags:
+      - Admin.Business
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing business information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateBusinessValidator'
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Business"
+      '400':
+        $ref: "#/components/responses/BadRequest"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+      '422':
+        $ref: '#/components/responses/UnprocessableEntity'

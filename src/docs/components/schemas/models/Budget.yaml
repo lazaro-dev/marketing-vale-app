@@ -37,3 +37,42 @@ components:
           format: date-time
           description: The Budget update at.
           example: "2023-01-01T01:01:01Z"
+    BudgetWithProject:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Budget ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        name:
+          type: string
+          description: The Budget name.
+          example: "Orçamento 2"
+        desc:
+          type: string
+          description: The Budget description.
+          example: "Orçamento desenvolvido..."
+        status:
+          type: string
+          description: The Budget status.
+          example: [OPEN, CLOSED]
+        value:
+          type: string
+          description: The Budget value.
+          example: "99.99"
+        projectId:
+          type: integer
+          description: The Project foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        createdAt:
+          type: string
+          format: date-time
+          description: The Budget created at.
+          example: "2023-01-01T01:01:01Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: The Budget update at.
+          example: "2023-01-01T01:01:01Z"
+        project:
+          $ref: '#/components/schemas/Project'

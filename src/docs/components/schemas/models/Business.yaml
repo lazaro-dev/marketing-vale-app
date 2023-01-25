@@ -49,3 +49,137 @@ components:
           format: date-time
           description: The Business update at.
           example: "2023-01-01T01:01:01Z"
+
+    BusinessWithTelephones:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Business ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        name:
+          type: string
+          description: The Business name.
+          example: "Fulano"
+        logo:
+          type: string
+          description: The Business logo.
+          example: "/storage/img/logo.png"
+        email:
+          type: string
+          description: The Business email.
+          example: "fulano@gmail.com"
+        emailVerifiedAt:
+          type: string
+          description: The Business email verified at.
+          example: "2023-01-01T01:01:01Z"
+        isActive:
+          type: boolean
+          description: The Business status.
+        documentId:
+          type: integer
+          description: The Document foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        userId:
+          type: integer
+          description: The User foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        openedAt:
+          type: string
+          format: date-time
+          description: The Business opened at.
+          example: "2023-01-01T01:01:01Z"
+        createdAt:
+          type: string
+          format: date-time
+          description: The Business created at.
+          example: "2023-01-01T01:01:01Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: The Business update at.
+          example: "2023-01-01T01:01:01Z"
+        businessTelephone:
+          type: array
+          items:
+            type: object
+            properties:
+              telephoneId:
+                type: integer
+                description: The Telephone foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              businessId:
+                type: string
+                description: The Business foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              telephones:
+                $ref: '#/components/schemas/Telephone'
+
+    BusinessWithAll:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Business ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        name:
+          type: string
+          description: The Business name.
+          example: "Fulano"
+        logo:
+          type: string
+          description: The Business logo.
+          example: "/storage/img/logo.png"
+        email:
+          type: string
+          description: The Business email.
+          example: "fulano@gmail.com"
+        emailVerifiedAt:
+          type: string
+          description: The Business email verified at.
+          example: "2023-01-01T01:01:01Z"
+        isActive:
+          type: boolean
+          description: The Business status.
+        documentId:
+          type: integer
+          description: The Document foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        userId:
+          type: integer
+          description: The User foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        openedAt:
+          type: string
+          format: date-time
+          description: The Business opened at.
+          example: "2023-01-01T01:01:01Z"
+        createdAt:
+          type: string
+          format: date-time
+          description: The Business created at.
+          example: "2023-01-01T01:01:01Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: The Business update at.
+          example: "2023-01-01T01:01:01Z"
+        businessTelephone:
+          type: array
+          items:
+            type: object
+            properties:
+              telephoneId:
+                type: integer
+                description: The Telephone foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              businessId:
+                type: string
+                description: The Business foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              telephones:
+                $ref: '#/components/schemas/Telephone'
+        document:
+          $ref: '#/components/schemas/Document'
+        user:
+          $ref: '#/components/schemas/User'

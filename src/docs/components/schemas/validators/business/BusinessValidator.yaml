@@ -1,0 +1,115 @@
+components:
+  schemas:
+    StoreBusinessValidator:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The Business name.
+          example: "Negócio ..."
+        logo:
+          type: string
+          description: The Business description.
+          example: "Descrição ..."
+        email:
+          type: string
+          description: The Business email.
+          example: "fulano@gmail.com"
+        userId:
+          type: number
+          description: The User foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        document:
+          type: object
+          description: The Document object.
+          properties:
+            name:
+              type: string
+              description: The Document name.
+              example: CPF
+              required: true
+            value:
+              type: string
+              description: The Document value.
+              example: 000.000.000-00
+              required: true
+        telephones:
+          type: array
+          items:
+            type: object
+            description: The Telephone objects.
+            properties:
+              number:
+                type: string
+                description: The Telephone name.
+                example: 25 9999 9999
+                required: true
+              isMain:
+                type: boolean
+                description: The Telephone priority.
+                example: true
+                required: false
+      required:
+        - name
+        - logo
+        - email
+        - userId
+        - document
+        - telephones
+
+    UpdateBusinessValidator:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The Business name.
+          example: "Negócio ..."
+        logo:
+          type: string
+          description: The Business description.
+          example: "Descrição ..."
+        email:
+          type: string
+          description: The Business email.
+          example: "fulano@gmail.com"
+        userId:
+          type: number
+          description: The User foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        document:
+          type: object
+          description: The Document object.
+          properties:
+            name:
+              type: string
+              description: The Document name.
+              example: CPF
+              required: true
+            value:
+              type: string
+              description: The Document value.
+              example: 000.000.000-00
+              required: true
+        telephones:
+          type: array
+          items:
+            type: object
+            description: The Telephone objects.
+            properties:
+              number:
+                type: string
+                description: The Telephone name.
+                example: 25 9999 9999
+                required: true
+              isMain:
+                type: boolean
+                description: The Telephone priority.
+                example: true
+                required: false
+      required:
+        - name
+        - logo
+        - email
+        - userId
+        - document
+        - telephones

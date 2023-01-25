@@ -52,3 +52,72 @@ components:
           format: date-time
           description: The User update at.
           example: "2023-01-01T01:01:01Z"
+    UserWithTelephoneAndDocument:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The User ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        username:
+          type: string
+          description: The User username.
+          example: "fulano"
+        firstName:
+          type: string
+          description: The User first name.
+          example: "fulano"
+        lastName:
+          type: string
+          description: The User last name.
+          example: "fulano"
+        email:
+          type: string
+          description: The User email.
+          example: "fulano@gmail.com"
+        emailVerifiedAt:
+          type: string
+          description: The User email verified at.
+          example: "2023-01-01T01:01:01Z"
+        isActive:
+          type: boolean
+          description: The User status.
+        addressId:
+          type: integer
+          description: The Address foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        documentId:
+          type: integer
+          description: The Document foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        paymentGatewayDataId:
+          type: integer
+          description: The Payment Gateway Data foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        createdAt:
+          type: string
+          format: date-time
+          description: The User created at.
+          example: "2023-01-01T01:01:01Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: The User update at.
+          example: "2023-01-01T01:01:01Z"
+        document:
+          $ref: '#/components/schemas/Document'
+        telephoneUser:
+          type: array
+          items:
+            type: object
+            properties:
+              telephoneId:
+                type: integer
+                description: The Telephone foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              userId:
+                type: string
+                description: The User foreign ID.
+                example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+              telephones:
+                $ref: '#/components/schemas/Telephone'
