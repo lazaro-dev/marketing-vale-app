@@ -10,26 +10,26 @@ datasource db {
 }
 
 model User {
-  id                   String             @id @default(uuid())
-  firstName            String             @map("first_name")
-  lastName             String             @map("last_name")
-  username             String             @unique
-  email                String             @unique
-  emailVerifiedAt      DateTime?          @map("email_verified_at")
+  id                   String              @id @default(uuid())
+  firstName            String              @map("first_name")
+  lastName             String              @map("last_name")
+  username             String              @unique
+  email                String              @unique
+  emailVerifiedAt      DateTime?           @map("email_verified_at")
   password             String
-  isActive             Boolean            @map("is_active")
-  documentId           String             @map("document_id")
-  paymentGatewayDataId String             @map("payment_gateway_data_id")
-  createdAt            DateTime           @default(now()) @map("created_at")
-  updateAt             DateTime           @default(now()) @map("update_at")
+  isActive             Boolean             @map("is_active")
+  documentId           String              @map("document_id")
+  paymentGatewayDataId String?             @map("payment_gateway_data_id")
+  createdAt            DateTime            @default(now()) @map("created_at")
+  updateAt             DateTime            @default(now()) @map("update_at")
   business             Business[]
   ChatMessage          ChatMessage[]
-  chatUserOne          Chat[]             @relation("user_one")
-  chatUserTwo          Chat[]             @relation("user_two")
+  chatUserOne          Chat[]              @relation("user_one")
+  chatUserTwo          Chat[]              @relation("user_two")
   orders               Order[]
   telephoneUser        TelephoneUser[]
-  document             Document           @relation(fields: [documentId], references: [id])
-  paymentGatewayData   PaymentGatewayData @relation(fields: [paymentGatewayDataId], references: [id])
+  document             Document            @relation(fields: [documentId], references: [id])
+  paymentGatewayData   PaymentGatewayData? @relation(fields: [paymentGatewayDataId], references: [id])
 
   @@index([documentId], map: "users_document_id_fkey")
   @@index([paymentGatewayDataId], map: "users_payment_gateway_data_id_fkey")
@@ -139,9 +139,9 @@ model Payment {
 model Project {
   id              String            @id @default(uuid())
   name            String
-  status          String
+  status          ProjectStatus
   desc            String            @db.Text
-  project_number  Int               @default(autoincrement())
+  projectNumber   Int               @default(autoincrement()) @map("project_number")
   createdAt       DateTime          @default(now()) @map("created_at")
   updateAt        DateTime          @default(now()) @map("update_at")
   budgets         Budget[]
@@ -150,9 +150,14 @@ model Project {
 
   @@index([name])
   @@index([status])
-  @@index([project_number])
+  @@index([projectNumber])
   @@fulltext([desc])
   @@map("projects")
+}
+
+enum ProjectStatus {
+  OPEN
+  CLOSED
 }
 
 model Budget {
@@ -201,7 +206,7 @@ model CategoryOrder {
 model Order {
   id            String          @id @default(uuid())
   desc          String
-  status        Boolean
+  status        OrderStatus
   userId        String          @map("user_id")
   createdAt     DateTime        @default(now()) @map("created_at")
   updateAt      DateTime        @default(now()) @map("update_at")
@@ -212,12 +217,18 @@ model Order {
   @@map("orders")
 }
 
+enum OrderStatus {
+  PAID
+  NOT_PAID
+  CANCELED
+}
+
 model Chat {
   id          String        @id @default(uuid())
   userOneId   String        @map("user_one_id")
   userTwoId   String        @map("user_two_id")
   created_at  DateTime      @default(now()) @map("created_at")
-  ChatMessage ChatMessage[]
+  chatMessage ChatMessage[]
   userOne     User          @relation("user_one", fields: [userOneId], references: [id])
   userTwo     User          @relation("user_two", fields: [userTwoId], references: [id])
 
@@ -225,15 +236,15 @@ model Chat {
 }
 
 model ChatMessage {
-  id                String          @id @default(uuid())
-  msg               String          @db.Text
-  userId            String          @map("user_id")
-  chatId            String          @map("chat_id")
-  chatMessageFileId String          @map("chat_message_file_id")
-  createdAt         DateTime        @default(now()) @map("created_at")
-  chat              Chat            @relation(fields: [chatId], references: [id])
-  chatMessageFile   ChatMessageFile @relation(fields: [chatMessageFileId], references: [id])
-  user              User            @relation(fields: [userId], references: [id])
+  id                String           @id @default(uuid())
+  msg               String           @db.Text
+  userId            String           @map("user_id")
+  chatId            String           @map("chat_id")
+  chatMessageFileId String?          @map("chat_message_file_id")
+  createdAt         DateTime         @default(now()) @map("created_at")
+  chat              Chat             @relation(fields: [chatId], references: [id])
+  chatMessageFile   ChatMessageFile? @relation(fields: [chatMessageFileId], references: [id])
+  user              User             @relation(fields: [userId], references: [id])
 
   @@index([createdAt])
   @@fulltext([msg])
@@ -242,10 +253,10 @@ model ChatMessage {
 
 model ChatMessageFile {
   id          String        @id @default(uuid())
-  type        String
+  type        String?
   path        String
-  extension   String
-  ChatMessage ChatMessage[]
+  extension   String?
+  chatMessage ChatMessage[]
 
   @@map("chat_message_files")
 }

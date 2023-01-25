@@ -9,7 +9,7 @@ CREATE TABLE `users` (
     `password` VARCHAR(191) NOT NULL,
     `is_active` BOOLEAN NOT NULL,
     `document_id` VARCHAR(191) NOT NULL,
-    `payment_gateway_data_id` VARCHAR(191) NOT NULL,
+    `payment_gateway_data_id` VARCHAR(191) NULL,
     `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `update_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
@@ -113,16 +113,16 @@ CREATE TABLE `payments` (
 CREATE TABLE `projects` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(191) NOT NULL,
-    `status` VARCHAR(191) NOT NULL,
-    `desc` VARCHAR(191) NOT NULL,
+    `status` ENUM('OPEN', 'CLOSED') NOT NULL,
+    `desc` TEXT NOT NULL,
     `project_number` INTEGER NOT NULL AUTO_INCREMENT,
     `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `update_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     INDEX `projects_name_idx`(`name`),
-    INDEX `projects_desc_idx`(`desc`),
     INDEX `projects_status_idx`(`status`),
     INDEX `projects_project_number_idx`(`project_number`),
+    FULLTEXT INDEX `projects_desc_idx`(`desc`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -168,7 +168,7 @@ CREATE TABLE `category_order` (
 CREATE TABLE `orders` (
     `id` VARCHAR(191) NOT NULL,
     `desc` VARCHAR(191) NOT NULL,
-    `status` BOOLEAN NOT NULL,
+    `status` ENUM('PAID', 'NOT_PAID', 'CANCELED') NOT NULL,
     `user_id` VARCHAR(191) NOT NULL,
     `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `update_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -223,11 +223,20 @@ CREATE TABLE `password_resets` (
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+-- CreateTable
+CREATE TABLE `_CategoryToProject` (
+    `A` VARCHAR(191) NOT NULL,
+    `B` VARCHAR(191) NOT NULL,
+
+    UNIQUE INDEX `_CategoryToProject_AB_unique`(`A`, `B`),
+    INDEX `_CategoryToProject_B_index`(`B`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 -- AddForeignKey
 ALTER TABLE `users` ADD CONSTRAINT `users_document_id_fkey` FOREIGN KEY (`document_id`) REFERENCES `documents`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `users` ADD CONSTRAINT `users_payment_gateway_data_id_fkey` FOREIGN KEY (`payment_gateway_data_id`) REFERENCES `payment_gateway_datas`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `users` ADD CONSTRAINT `users_payment_gateway_data_id_fkey` FOREIGN KEY (`payment_gateway_data_id`) REFERENCES `payment_gateway_datas`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `telephone_user` ADD CONSTRAINT `telephone_user_telephone_id_fkey` FOREIGN KEY (`telephone_id`) REFERENCES `telephones`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -288,3 +297,9 @@ ALTER TABLE `chat_messages` ADD CONSTRAINT `chat_messages_chat_message_file_id_f
 
 -- AddForeignKey
 ALTER TABLE `chat_messages` ADD CONSTRAINT `chat_messages_user_id_fkey` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `_CategoryToProject` ADD CONSTRAINT `_CategoryToProject_A_fkey` FOREIGN KEY (`A`) REFERENCES `categories`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `_CategoryToProject` ADD CONSTRAINT `_CategoryToProject_B_fkey` FOREIGN KEY (`B`) REFERENCES `projects`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
