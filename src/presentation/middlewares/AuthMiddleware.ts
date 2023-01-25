@@ -1,7 +1,6 @@
 import { Middleware, HttpResponse } from '@/presentation/protocols'
-import { unauthorized, ok } from '@/presentation/helpers'
+import { unauthorized, ok, TokenHelper } from '@/presentation/helpers'
 import { UnauthorizedError } from '@/errors'
-import { verify } from 'jsonwebtoken'
 
 export class AuthMiddleware implements Middleware {
     async handle(request: Request): Promise<HttpResponse> {
@@ -9,7 +8,7 @@ export class AuthMiddleware implements Middleware {
             const { accessToken } = request;
 
             if (accessToken) {
-                const { sub: userId } = verify(accessToken, process.env.PRIVATE_KEY ?? '');
+                const userId = TokenHelper.getUserId(accessToken);
 
                 return ok({ authUserId: userId })
             }
