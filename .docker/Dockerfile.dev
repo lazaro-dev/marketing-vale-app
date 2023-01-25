@@ -9,18 +9,16 @@ RUN chmod 755 /usr/src/app
 
 # COPY --chown=node:node package*.json .
 COPY package*.json .
-RUN npm install
+RUN npm install --force
 
 RUN npx prisma generate
+
+RUN npm rebuild bcrypt --force
 
 # COPY --chown=node:node . .
 COPY . .
 
 EXPOSE 3000
-
-# COPY ./.docker/start-config.sh start-config.sh
-# RUN chmod +x start-config.sh
-# RUN ./start-config.sh
 
 RUN ["chmod", "+x", "/usr/src/app/.docker/start-config.sh"]
 RUN ["/bin/sh", "-c", "source /usr/src/app/.docker/start-config.sh"]

@@ -7,6 +7,7 @@ networks:
 
 volumes:
   phpmyadmin_data:
+  mysql_data:
 
 services:
   app:
@@ -16,13 +17,15 @@ services:
       dockerfile: .docker/Dockerfile.dev
     command: npm run dev
     # command: ./.docker/start-config.sh
-    ports: 
+    ports:
       - "3000:3000"
     volumes:
       - ../:/usr/src/app
       - /usr/src/app/node_modules
     depends_on:
       - db
+    networks:
+      - marketing
 
   db:
     container_name: marketing_db
