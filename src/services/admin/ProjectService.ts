@@ -22,7 +22,12 @@ export class ProjectService {
             where: { id: projectId },
             include: {
                 budgets: true,
-                payments: true
+                payments: true,
+                categoryProject: {
+                    include: {
+                        categories: true
+                    }
+                }
             },
         })
 
@@ -56,9 +61,6 @@ export class ProjectService {
                             data: categories
                         }
                     }
-                    // categories: {
-                    //     connect: categories
-                    // }
                 }
             })
         })
@@ -92,16 +94,19 @@ export class ProjectService {
 
         const transactionProject = await this.prisma.$transaction(async (tx) => {
 
-            await tx.project.update({
-                where: {
-                    id: params.projectId
-                },
-                data: {
-                    categoryProject: {
-                        deleteMany: {}
+            if(categories.length > 0){
+                await tx.project.update({
+                    where: {
+                        id: params.projectId
+                    },
+                    data: {
+                        categoryProject: {
+                            deleteMany: {}
+                        }
                     }
-                }
-            });
+                });
+            }
+
 
             return await this.prisma.project.update({
                 where: {
@@ -111,9 +116,6 @@ export class ProjectService {
                     name: request?.name,
                     desc: request?.desc,
                     status: request.status,
-                    // categories: {
-                    //     connect: categories
-                    // }
                     categoryProject: {
                         createMany: {
                             data: [
