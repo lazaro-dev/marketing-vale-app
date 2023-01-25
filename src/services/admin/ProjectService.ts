@@ -1,6 +1,6 @@
 import { BadRequestError, NotFoundError } from "@/errors";
 import { PaginationData, PaginationFactory } from "@/presentation/helpers";
-import { PrismaClient, Project } from "@prisma/client";
+import { PrismaClient, Project, ProjectStatus } from "@prisma/client";
 import { Either, left, right } from "@shared/index";
 
 export class ProjectService {
@@ -42,15 +42,28 @@ export class ProjectService {
             return left(new BadRequestError('Já existe um projeto com esse nome'));
         }
 
-        const projectCreate: Project = await this.prisma.project.create({
-            data: {
-                name: request?.name,
-                desc: request?.desc,
-                status: request?.status ?? "OPEN",
-            }
+        const categories = request?.categories?.map(catID => ({ categoryId: catID })) || [];
+
+        const transactionProject = await this.prisma.$transaction(async (tx) => {
+
+            return await tx.project.create({
+                data: {
+                    name: request?.name,
+                    desc: request?.desc,
+                    status: request?.status ?? ProjectStatus.OPEN,
+                    categoryProject: {
+                        createMany: {
+                            data: categories
+                        }
+                    }
+                    // categories: {
+                    //     connect: categories
+                    // }
+                }
+            })
         })
 
-        return right(projectCreate);
+        return right(transactionProject);
     }
 
     async update(request: RequestUpdateProject, params: ParamProjectID): Promise<ResponseUpdate> {
@@ -75,23 +88,49 @@ export class ProjectService {
             return left(new BadRequestError('Já existe um projeto com esse nome'));
         }
 
-        const project = await this.prisma.project.update({
-            where: {
-                id: params.projectId
-            },
-            data: {
-                name: request?.name,
-                desc: request?.desc,
-                status: request.status,
-            }
+        const categories = request?.categories?.map(catID => ({ categoryId: catID })) || [];
+
+        const transactionProject = await this.prisma.$transaction(async (tx) => {
+
+            await tx.project.update({
+                where: {
+                    id: params.projectId
+                },
+                data: {
+                    categoryProject: {
+                        deleteMany: {}
+                    }
+                }
+            });
+
+            return await this.prisma.project.update({
+                where: {
+                    id: params.projectId
+                },
+                data: {
+                    name: request?.name,
+                    desc: request?.desc,
+                    status: request.status,
+                    // categories: {
+                    //     connect: categories
+                    // }
+                    categoryProject: {
+                        createMany: {
+                            data: [
+                                ...categories
+                            ]
+                        }
+                    }
+                }
+            })
         })
 
-        return right(project);
+        return right(transactionProject);
     }
 
 }
 
-type ResponseShow = Either<NotFoundError, Project>
+type ResponseShow = Either<NotFoundError, any>
 type ResponseStore = Either<BadRequestError, Project>
 type ResponseUpdate = Either<NotFoundError | BadRequestError, Project>
 
@@ -102,14 +141,16 @@ type QueryPagination = {
 
 type RequestStoreProject = {
     name: string
-    status?: string
+    status?: ProjectStatus
     desc: string
+    categories?: Array<string>
 }
 
 type RequestUpdateProject = {
     name: string
-    status: string
+    status: ProjectStatus
     desc: string
+    categories?: Array<string>
 }
 
 type ParamProjectID = {
