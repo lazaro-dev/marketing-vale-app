@@ -14,7 +14,6 @@ export class BusinessService {
                     include: {
                         telephones: true
                     }
-
                 },
             }
         })
@@ -32,7 +31,6 @@ export class BusinessService {
                     include: {
                         telephones: true
                     }
-
                 },
             }
         })

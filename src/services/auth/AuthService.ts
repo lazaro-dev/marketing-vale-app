@@ -47,7 +47,15 @@ export class AuthService {
 
     async me({ authUserId }: RequestMe): Promise<Omit<User, "password"> | null> {
         const user: User | null = await this.prisma.user.findFirst({
-            where: { id: authUserId }
+            where: { id: authUserId },
+            include: {
+                document: true,
+                telephoneUser: {
+                    include: {
+                        telephones: true
+                    }
+                }
+            }
         })
 
         return OmitResource.excludeField(user, ['password']);
@@ -90,7 +98,7 @@ export class AuthService {
             })
         }
 
-        const link: String = process.env.LINK_RESET_PASSWORD + `\\${token}`;
+        const link: String = process.env.LINK_RESET_PASSWORD + `\\${token}\\${email}`;
         const dataOptions: TransportOptions = {
             host: process.env.SMTP_HOST ?? '',
             port: parseInt(process.env.SMTP_PORT ?? '0'),

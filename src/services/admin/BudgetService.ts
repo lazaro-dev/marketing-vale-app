@@ -18,6 +18,9 @@ export class BudgetService {
     async show({ budgetId }: ParamBudgetID): Promise<ResponseShow> {
         const budget = await this.prisma.budget.findFirst({
             where: { id: budgetId },
+            include: {
+                project: true
+            }
         })
 
         if (!budget) {
