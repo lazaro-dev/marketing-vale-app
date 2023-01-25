@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Socket.IO chat</title>
+    <style>
+        body {
+            margin: 0;
+            padding-bottom: 3rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        #form {
+            background: rgba(0, 0, 0, 0.15);
+            padding: 0.25rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            height: 3rem;
+            box-sizing: border-box;
+            backdrop-filter: blur(10px);
+        }
+
+        #input {
+            border: none;
+            padding: 0 1rem;
+            flex-grow: 1;
+            border-radius: 2rem;
+            margin: 0.25rem;
+        }
+
+        #input:focus {
+            outline: none;
+        }
+
+        #form>button {
+            background: #333;
+            border: none;
+            padding: 0 1rem;
+            margin: 0.25rem;
+            border-radius: 3px;
+            outline: none;
+            color: #fff;
+        }
+
+        #messages {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        #messages>li {
+            padding: 0.5rem 1rem;
+        }
+
+        #messages>li:nth-child(odd) {
+            background: #efefef;
+        }
+    </style>
+</head>
+
+<body>
+    <ul id="messages"></ul>
+    <form id="form" onsubmit="send(this)">
+        <!-- <label for="id">ID</label>
+        <input id="id" name="id" autocomplete="off" placeholder="ID" /> -->
+        <input id="input" name="message" autocomplete="off" />
+        <button type="submit">Send</button>
+    </form>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"
+        integrity="sha384-/KNQL8Nu5gCHLqwqfQjA689Hhoqgi2S84SNUxC3roTe4EhJ9AfLkp8QiQcU8AMzI"
+        crossorigin="anonymous"></script>
+    <!-- <script src="/socket.io/socket.io.js"></script> -->
+    <script>
+        const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE2NzQxNDQyNTQsImV4cCI6MTY3NDIzMDY1NCwic3ViIjoiMTExNjFjMTctZTExYi00N2MyLWIyYmUtYjJmZjNlMDdiMTVjIn0.26zwaXpkcliiUzed8wF7lt3S5_QMvlGHo5c9rE_ffUI';
+        var socket = io('http://localhost:3000', {
+            path: '/chat/',
+            auth: {token}
+        });
+
+        socket.emit("connected");
+
+        socket.on("message_received", function (data) {
+            const list = document.getElementById("messages")
+            let li = document.createElement('li');
+            li.appendChild(document.createTextNode(data));
+            list.appendChild(li);
+        });
+
+        function send(form) {
+            event.preventDefault();
+
+            socket.emit("send_message", {
+                toUserId: '77fb1929-ace8-4a3c-8de4-541b07c254c0',//admin
+                message: form.message.value,
+                file: {
+                    data: null,
+                    type: null,
+                }
+            })
+        }
+    </script>
+</body>
+
+</html>
