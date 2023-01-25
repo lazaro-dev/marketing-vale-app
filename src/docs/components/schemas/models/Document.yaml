@@ -1,0 +1,17 @@
+components:
+  schemas:
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Document ID.
+          example: 1
+        name:
+          type: string
+          description: The Document name.
+          example: "CPF"
+        value:
+          type: string
+          description: The Document value.
+          example: "111.222.333-44"

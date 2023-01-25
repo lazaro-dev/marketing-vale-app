@@ -1,0 +1,17 @@
+components:
+  schemas:
+    PaymentGatewayData:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Payment Gateway Data ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        authData:
+          type: string
+          description: The Payment Gateway Data auth data.
+          example: "{\"key\": {}}"
+        paymentGatewayId:
+          type: integer
+          description: The Payment Gateway foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"

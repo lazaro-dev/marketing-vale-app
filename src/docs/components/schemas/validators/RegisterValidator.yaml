@@ -1,0 +1,63 @@
+components:
+  schemas:
+    RegisterValidator:
+      type: object
+      properties:
+        username:
+          type: string
+          description: The User username.
+          example: "fulano"
+        email:
+          type: string
+          description: The User email.
+          example: "fulano@gmail.com"
+        password:
+          type: string
+          description: The User password.
+          example: "1a8c*&8"
+        firstName:
+          type: string
+          description: The User firstName.
+          example: "Beltrano"
+        lastName:
+          type: string
+          description: The User lastName.
+          example: "Da Silva"
+        document:
+          type: object
+          description: The Document user.
+          properties:
+            name:
+              type: string
+              description: The Document name.
+              example: "CPF"
+              required: true
+            value:
+              type: string
+              description: The Document value.
+              example: "111.222.333-44"
+              required: true
+        telephones:
+          type: array
+          items:
+            type: object
+            description: The Telephone object.
+            properties:
+              number:
+                type: string
+                description: The Telephone number.
+                example: "21 988776655"
+                required: true
+              isMain:
+                type: boolean
+                description: The Telephone is Main.
+                required: true
+      required:
+        - username
+        - email
+        - password
+        - firstName
+        - lastName
+        - username
+        - document
+        - telephones

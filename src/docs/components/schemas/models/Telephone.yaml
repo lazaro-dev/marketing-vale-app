@@ -1,0 +1,16 @@
+components:
+  schemas:
+    Telephone:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Telephone ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        number:
+          type: string
+          description: The Telephone number.
+          example: "21 988776655"
+        isMain:
+          type: boolean
+          description: The Telephone is Main.

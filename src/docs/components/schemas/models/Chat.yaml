@@ -1,0 +1,22 @@
+components:
+  schemas:
+    Chat:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Chat ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        userOneId:
+          type: integer
+          description: The User one foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        userTwoId:
+          type: integer
+          description: The User two foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        createdAt:
+          type: string
+          format: date-time
+          description: The Chat created at.
+          example: "2023-01-01T01:01:01Z"

@@ -1,0 +1,17 @@
+components:
+  schemas:
+    LoginValidator:
+      type: object
+      properties:
+        email:
+          type: string
+          description: The User email.
+          example: "fulano@gmail.com"
+        password:
+          type: string
+          description: The User password.
+          example: "1a8c*&8"
+      required:
+        - email
+        - password
+

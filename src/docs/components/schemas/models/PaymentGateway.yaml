@@ -1,0 +1,31 @@
+components:
+  schemas:
+    PaymentGateway:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Payment Gateway ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        name:
+          type: string
+          description: The Payment Gateway name.
+          example: "PIX"
+        siteUrl:
+          type: string
+          description: The Payment Gateway site url.
+          example: "pix.com"
+        version:
+          type: string
+          description: The Payment Gateway version.
+          example: "1.1.0"
+        createdAt:
+          type: string
+          format: date-time
+          description: The Payment Gateway created at.
+          example: "2023-01-01T01:01:01Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: The Payment Gateway update at.
+          example: "2023-01-01T01:01:01Z"

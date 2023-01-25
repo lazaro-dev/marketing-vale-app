@@ -1,0 +1,21 @@
+components:
+  schemas:
+    ChatMessageFile:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The Chat Message File ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        type:
+          type: string
+          description: The Chat Message File type.
+          example: "image"
+        path:
+          type: string
+          description: The Chat Message File path.
+          example: "/storage/image.png"
+        extension:
+          type: string
+          description: The Chat Message File extension.
+          example: ".png"

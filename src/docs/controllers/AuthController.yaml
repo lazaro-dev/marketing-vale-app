@@ -1,0 +1,144 @@
+# register -
+# login -
+# solicit-reset-password
+# reset-password
+# update-profile
+/api/v1/auth/register:
+  post:
+    summary: Register user and execute sign up.
+    tags:
+      - Auth.Public
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing register information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RegisterValidator'
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: '#/components/schemas/User'
+                login:
+                  $ref: '#/components/schemas/Login'
+      "400":
+        $ref: "#/components/responses/BadRequest"
+
+/api/v1/auth/login:
+  post:
+    summary: Login api1.
+    tags:
+      - Auth.Public
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing login information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/LoginValidator'
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      "403":
+        $ref: "#/components/responses/Forbidden"
+      "404":
+        $ref: "#/components/responses/NotFound"
+
+/api/v1/auth/solicit-reset-password:
+  post:
+    summary: Solicit reset password (already implemented).
+    tags:
+      - Auth.Public
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing Solicit reset password information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SolicitResetPasswordValidator'
+    responses:
+      '204':
+        description: The solicit was successful.
+
+/api/v1/reset-password/{:token}/{:email}:
+  post:
+    summary: Reset password (already implemented).
+    tags:
+      - Auth.Public
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing reset password information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResetPasswordValidator'
+    responses:
+      '204':
+        description: The reset was successful.
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'
+
+/api/v1/auth/me:
+  post:
+    security:
+      - bearerAuth: []
+    summary: Info about user logged (with privileges).
+    tags:
+      - Auth
+    produces:
+      - application/json
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserWithAddressAndDocument"
+      '401':
+        $ref: '#/components/responses/Unauthorized'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+
+/api/v1/auth/update-profile:
+  post:
+    security:
+      - bearerAuth: []
+    summary: Update information about user logged.
+    tags:
+      - Profile
+    produces:
+      - application/json
+    requestBody:
+      description: A JSON object containing user information
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UpdateProfileValidator'
+    responses:
+      '200':
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserWithAddressAndDocument'
+      '403':
+        $ref: '#/components/responses/Forbidden'
+      '404':
+        $ref: '#/components/responses/NotFound'

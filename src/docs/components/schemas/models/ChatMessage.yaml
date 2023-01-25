@@ -1,0 +1,30 @@
+components:
+  schemas:
+    ChatMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The ChatMessage ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        msg:
+          type: string
+          description: The Chat message.
+          example: "Bom dia..."
+        userId:
+          type: integer
+          description: The User foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        chatId:
+          type: integer
+          description: The Chat foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        chatMessageFileId:
+          type: integer
+          description: The Chat Message File foreign ID.
+          example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
+        createdAt:
+          type: string
+          format: date-time
+          description: The ChatMessage created at.
+          example: "2023-01-01T01:01:01Z"
