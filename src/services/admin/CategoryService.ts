@@ -25,7 +25,10 @@ export class CategoryService {
 
     async store(request: RequestStoreCategory): Promise<Category> {
         const categoryCreate: Category = await this.prisma.category.create({
-            data: request
+            data: {
+                name: request.name,
+                desc: request.desc,
+            }
         })
 
         return categoryCreate;
@@ -44,7 +47,10 @@ export class CategoryService {
             where: {
                 id: params.categoryId
             },
-            data: request
+            data: {
+                name: request.name,
+                desc: request.desc,
+            }
         })
 
         return right(category);

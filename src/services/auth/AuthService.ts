@@ -7,6 +7,7 @@ import { EmailService } from "@external/mail/EmailService";
 import { TransportOptions } from "@external/mail/TransportOptions";
 import { templateEmail } from "./TemplateEmail";
 import moment from "moment";
+import { OmitResource } from "@/presentation/resources/OmitResource";
 
 export class AuthService {
     constructor(private readonly prisma: PrismaClient, private readonly emailService: EmailService) { }
@@ -28,22 +29,28 @@ export class AuthService {
             return left(new BadRequestError('Usuário ou senha incorreta'));
         }
 
+        const tokenData = this.makeToken(user.id)
+
+        return right(tokenData);
+    }
+
+    private makeToken(userId: string) {
         const expiresInSeconds = 86400;
         const privateKey = process.env.PRIVATE_KEY ?? '';
         const token = sign({}, privateKey, {
-            subject: user.id,
+            subject: userId,
             expiresIn: expiresInSeconds,
-        });
+        })
 
-        return right({ token, expiresInSeconds });
+        return { token, expiresInSeconds }
     }
 
-    async me({ authUserId }: RequestMe): Promise<User | null> {
+    async me({ authUserId }: RequestMe): Promise<Omit<User, "password"> | null> {
         const user: User | null = await this.prisma.user.findFirst({
             where: { id: authUserId }
         })
 
-        return user;
+        return OmitResource.excludeField(user, ['password']);
     }
 
     async solicitResetPassword({ email }: RequestSolicitResetPassword): Promise<ResponseSolicitResetPassword> {
@@ -209,10 +216,15 @@ export class AuthService {
             })
         })
 
-        return right(transactionUser);
+        const tokenData = this.makeToken(transactionUser.id)
+
+        return right({
+            data: OmitResource.excludeField(transactionUser, ['password']),
+            login: tokenData
+        });
     }
-    //ResponseUpdateProfile
-    async updateProfile(request: RequestUpdateProfile): Promise<any> {
+
+    async updateProfile(request: RequestUpdateProfile): Promise<ResponseUpdateProfile> {
         const emailValid: number = await this.prisma.user.count({
             where: {
                 email: request.email,
@@ -306,7 +318,7 @@ export class AuthService {
             })
         })
 
-        return right(transactionUser);
+        return right(OmitResource.excludeField(transactionUser, ['password']));
 
     }
 }
@@ -314,8 +326,8 @@ export class AuthService {
 type ResponseLogin = Either<BadRequestError, Token>
 type ResponseSolicitResetPassword = Either<NotFoundError, String>
 type ResponseResetPassword = Either<NotFoundError | TokenNotMatchError | TokenExpiredError, any>
-type ResponseRegister = Either<BadRequestError | NotFoundError, User>
-type ResponseUpdateProfile = Either<BadRequestError | NotFoundError, User>
+type ResponseRegister = Either<BadRequestError | NotFoundError, any>
+type ResponseUpdateProfile = Either<BadRequestError | NotFoundError, Omit<User, "password"> | null>
 
 type RequestLogin = {
     email: string

@@ -34,7 +34,7 @@ export class AuthController {
             if (dataOrError.isLeft())
                 return notFound(dataOrError.value)
 
-            return ok(dataOrError.value);
+            return noContent();
         } catch (error: any) {
             return serverError(error)
         }
