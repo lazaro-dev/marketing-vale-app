@@ -20,7 +20,7 @@ components:
           description: The Order value.
           example: "99.99"
         userId:
-          type: integer
+          type: string
           description: The User foreign ID.
           example: "1830ca57-b3eb-4ac4-9a48-2b44f7714d59"
         createdAt:

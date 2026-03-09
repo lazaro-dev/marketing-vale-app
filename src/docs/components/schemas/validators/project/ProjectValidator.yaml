@@ -18,7 +18,7 @@ components:
         categories:
           type: array
           items:
-            type: number
+            type: string
           description: Array of categories IDs (if not send, the project stay without categories).
           example: ["1830ca57-b3eb-4ac4-9a48-2b44f7714d59", "5120ca57-b3eb-4ac5-9a48-2b44f7625m94"]
       required:
